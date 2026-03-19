@@ -7,6 +7,8 @@ const EventSchema = new mongoose.Schema({
   startDate:       { type: Date,   required: true },
   endDate:         { type: Date,   required: true },
   maxParticipants: { type: Number, required: true, min: 1 },
+  approvalStatus:  { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
+  approvedBy:      { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 });
 
 // Validation: endDate must be after startDate
@@ -26,5 +28,6 @@ EventSchema.virtual('status').get(function () {
 
 EventSchema.set('toJSON', { virtuals: true });
 EventSchema.index({ startDate: 1 });
+EventSchema.index({ approvalStatus: 1, startDate: 1 });
 
 module.exports = mongoose.model("Event", EventSchema);
