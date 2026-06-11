@@ -1,0 +1,2 @@
+cd campus-event-hub/backend ; node server.js
+ cd campus-event-hub/frontend ; npx ng serve
